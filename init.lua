@@ -185,15 +185,22 @@ vim.keymap.set("n", "<leader>Y", '"+yy', { silent = true, desc = "Yank line to c
 vim.keymap.set("x", "<leader>Y", '"+Y', { silent = true, desc = "Yank lines to clipboard" })
 vim.keymap.set({ "n", "v", "x" }, "<leader>p", '"+p', { noremap = true, silent = true, desc = "Paste from clipboard" })
 
+require("catppuccin").setup({
+  custom_highlights = {
+    LineNr = { fg = "#bb9af7" },
+    MySnacksIndent = { fg = "#32a88f" },
+    GitSignsAdd = { fg = "#04de21" },
+    GitSignsChange = { fg = "#83fce6" },
+    GitSignsDelete = { fg = "#fa2525" },
+  },
+})
 vim.cmd.colorscheme("catppuccin-mocha")
-vim.cmd([[hi LineNr guifg=#bb9af7]])
 
 require("oil").setup({
   default_file_explorer = true,
 })
 vim.keymap.set("n", "-", "<cmd>Oil<CR>", { desc = "Open parent directory" })
 
-vim.api.nvim_set_hl(0, "MySnacksIndent", { fg = "#32a88f" })
 require("snacks").setup({
   picker = {},
   git = {},
@@ -636,9 +643,6 @@ local function setup_ui()
       map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", { desc = "select git hunk" })
     end,
   })
-  vim.cmd([[hi GitSignsAdd guifg=#04de21]])
-  vim.cmd([[hi GitSignsChange guifg=#83fce6]])
-  vim.cmd([[hi GitSignsDelete guifg=#fa2525]])
 
   require("which-key").setup({})
   require("which-key").add({
