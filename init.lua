@@ -571,14 +571,18 @@ nixInfo.lze.load({
         -- enables syntax highlighting and other treesitter features
         vim.treesitter.start(buf, language)
 
-        -- enables treesitter based folds
-        vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-        vim.wo.foldmethod = "expr"
-        -- ensure folds are open to begin with
-        vim.o.foldlevel = 99
+        if vim.treesitter.query.get(language, "folds") then
+          for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+            local opts = vim.wo[win][0]
+            opts.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+            opts.foldmethod = "expr"
+            opts.foldlevel = 99
+          end
+        end
 
-        -- enables treesitter based indentation
-        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        if vim.treesitter.query.get(language, "indents") then
+          vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
 
         return true
       end
