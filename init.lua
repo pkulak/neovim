@@ -485,24 +485,6 @@ end, { desc = "[F]ormat [F]ile" })
 vim.keymap.set("n", "=j", format_as("jq", "json"), { desc = "Format as JSON" })
 vim.keymap.set("n", "=x", format_as("xmllint", "xml"), { desc = "Format as XML" })
 
-require("lint").linters_by_ft = {
-  -- NOTE: download some linters
-  -- and configure them here
-  -- markdown = {'vale',},
-  -- javascript = { 'eslint' },
-  -- typescript = { 'eslint' },
-}
-
-vim.api.nvim_create_autocmd({ "BufWritePost" }, {
-  callback = function()
-    require("lint").try_lint()
-  end,
-})
-
-vim.g.startuptime_event_width = 0
-vim.g.startuptime_tries = 10
-vim.g.startuptime_exe_path = require(vim.g.nix_info_plugin_name)(vim.v.progpath, "progpath")
-
 -- Let Neovim handle pending input before setting up the rest of the UI.
 local function setup_ui()
   require("blink.cmp").setup({

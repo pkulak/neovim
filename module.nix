@@ -16,7 +16,6 @@
     gitsigns-nvim
     lazydev-nvim
     lualine-nvim
-    nvim-lint
     nvim-lspconfig
     nvim-surround
     nvim-treesitter.withAllGrammars
@@ -25,7 +24,6 @@
     rustaceanvim
     snacks-nvim
     vim-sleuth
-    vim-startuptime
     which-key-nvim
   ];
 
