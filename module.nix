@@ -10,7 +10,6 @@
     catppuccin-nvim
     colorful-menu-nvim
     conform-nvim
-    fidget-nvim
     gitsigns-nvim
     lazydev-nvim
     lualine-nvim

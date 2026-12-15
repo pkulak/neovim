@@ -561,8 +561,6 @@ local function setup_ui()
 
   require("nvim-surround").setup()
 
-  require("fidget").setup({})
-
   require("lualine").setup({
     options = {
       icons_enabled = false,
@@ -573,6 +571,9 @@ local function setup_ui()
     sections = {
       lualine_c = {
         { "filename", path = 1 },
+        function()
+          return vim.lsp.status():gsub("%%", "%%%%")
+        end,
       },
     },
     inactive_sections = {
@@ -583,8 +584,6 @@ local function setup_ui()
     },
     tabline = {
       lualine_a = { "buffers" },
-      -- if you use lualine-lsp-progress, I have mine here instead of fidget
-      -- lualine_b = { 'lsp_progress', },
       lualine_z = { "tabs" },
     },
   })
