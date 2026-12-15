@@ -508,7 +508,7 @@ local function setup_ui()
         end
         -- Commands
         if type == ":" or type == "@" then
-          return { "cmdline", "cmp_cmdline" }
+          return { "cmdline" }
         end
         return {}
       end,
@@ -556,14 +556,6 @@ local function setup_ui()
         },
         lsp = {
           score_offset = 40,
-        },
-        cmp_cmdline = {
-          name = "cmp_cmdline",
-          module = "blink.compat.source",
-          score_offset = -100,
-          opts = {
-            cmp_name = "cmdline",
-          },
         },
       },
     },

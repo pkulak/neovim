@@ -7,9 +7,7 @@
   specs.general = with pkgs.vimPlugins; [
     better-escape-nvim
     blink-cmp
-    blink-compat
     catppuccin-nvim
-    cmp-cmdline
     colorful-menu-nvim
     conform-nvim
     fidget-nvim
