@@ -337,6 +337,7 @@ vim.lsp.config("nixd", {
 
 vim.lsp.config("harper_ls", {
   filetypes = { "markdown", "text", "jjdescription" },
+  settings = { ["harper-ls"] = vim.empty_dict() },
 })
 
 vim.lsp.config("gopls", {
