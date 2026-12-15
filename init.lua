@@ -240,8 +240,16 @@ vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Open float
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostics list" })
 
 -- Buffer formatting utilities
-vim.keymap.set("n", "=j", ":%!jq<CR>:set syntax=json<CR>", { silent = true, desc = "Format as JSON" })
-vim.keymap.set("n", "=x", ":%!xmllint --format -<CR>:set syntax=xml<CR>", { silent = true, desc = "Format as XML" })
+local function format_as(formatter, syntax)
+  return function()
+    require("conform").format({ formatters = { formatter } }, function(err)
+      if not err then
+        vim.bo.syntax = syntax
+      end
+    end)
+  end
+end
+
 vim.keymap.set("n", "=s", ":%sort<CR>", { silent = true, desc = "Sort" })
 
 -- kickstart.nvim starts you with this.
@@ -699,6 +707,8 @@ nixInfo.lze.load({
     event = "BufWritePre",
     keys = {
       { "<leader>FF", desc = "[F]ormat [F]ile" },
+      { "=j", format_as("jq", "json"), desc = "Format as JSON" },
+      { "=x", format_as("xmllint", "xml"), desc = "Format as XML" },
     },
     -- colorscheme = "",
     after = function(_)
@@ -706,6 +716,8 @@ nixInfo.lze.load({
 
       conform.setup({
         format_on_save = { lsp_fallback = true, timeout_ms = 1000 },
+        -- Keep jq's default indentation instead of using the buffer's shiftwidth.
+        formatters = { jq = { args = {} } },
         formatters_by_ft = {
           -- NOTE: download some formatters
           -- and configure them here
