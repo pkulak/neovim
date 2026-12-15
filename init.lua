@@ -24,7 +24,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     nmap("<leader>la", vim.lsp.buf.code_action, "[L]SP [A]ction")
     nmap("gd", vim.lsp.buf.definition, "[G]oto [D]efinition")
     nmap("<leader>D", vim.lsp.buf.type_definition, "Type [D]efinition")
-    nmap("gr", function()
+    nmap("grr", function()
       Snacks.picker.lsp_references()
     end, "[G]oto [R]eferences")
     nmap("gI", function()
@@ -60,8 +60,6 @@ vim.o.background = "dark"
 vim.opt.list = true
 vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 
--- Set highlight on search
-vim.opt.hlsearch = true
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
 -- Preview substitutions live, as you type!
@@ -72,9 +70,6 @@ vim.opt.scrolloff = 10
 
 -- Make line numbers default
 vim.wo.number = true
-
--- Enable mouse mode
-vim.o.mouse = "a"
 
 -- Indent
 -- vim.o.smarttab = true
@@ -123,25 +118,22 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- [[ Highlight on yank ]]
--- See `:help vim.highlight.on_yank()`
+-- See `:help vim.hl.on_yank()`
 local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = true })
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.on_yank()
   end,
   group = highlight_group,
   pattern = "*",
 })
 
-vim.g.netrw_liststyle = 0
-vim.g.netrw_banner = 0
-
 -- [[ Basic Keymaps ]]
 
 -- Keymaps for better default experience
 -- See `:help vim.keymap.set()`
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Moves Line Down" })
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Moves Line Up" })
+vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Moves Line Down" })
+vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Moves Line Up" })
 vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Scroll Down" })
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll Up" })
 vim.keymap.set("n", "n", "nzzzv", { desc = "Next Search Result" })
@@ -180,10 +172,10 @@ vim.keymap.set("n", "=s", ":%sort<CR>", { silent = true, desc = "Sort" })
 -- vim.o.clipboard = 'unnamedplus'
 
 -- You should instead use these keybindings so that they are still easy to use, but dont conflict
-vim.keymap.set({ "v", "x", "n" }, "<leader>y", '"+y', { noremap = true, silent = true, desc = "Yank to clipboard" })
+vim.keymap.set({ "n", "x" }, "<leader>y", '"+y', { silent = true, desc = "Yank to clipboard" })
 vim.keymap.set("n", "<leader>Y", '"+yy', { silent = true, desc = "Yank line to clipboard" })
 vim.keymap.set("x", "<leader>Y", '"+Y', { silent = true, desc = "Yank lines to clipboard" })
-vim.keymap.set({ "n", "v", "x" }, "<leader>p", '"+p', { noremap = true, silent = true, desc = "Paste from clipboard" })
+vim.keymap.set({ "n", "x" }, "<leader>p", '"+p', { silent = true, desc = "Paste from clipboard" })
 
 require("catppuccin").setup({
   custom_highlights = {
@@ -196,9 +188,7 @@ require("catppuccin").setup({
 })
 vim.cmd.colorscheme("catppuccin-mocha")
 
-require("oil").setup({
-  default_file_explorer = true,
-})
+require("oil").setup()
 vim.keymap.set("n", "-", "<cmd>Oil<CR>", { desc = "Open parent directory" })
 
 require("snacks").setup({
@@ -592,7 +582,7 @@ local function setup_ui()
       end
 
       -- Navigation
-      map({ "n", "v" }, "]c", function()
+      map({ "n", "x" }, "]c", function()
         if vim.wo.diff then
           return "]c"
         end
@@ -602,7 +592,7 @@ local function setup_ui()
         return "<Ignore>"
       end, { expr = true, desc = "Jump to next hunk" })
 
-      map({ "n", "v" }, "[c", function()
+      map({ "n", "x" }, "[c", function()
         if vim.wo.diff then
           return "[c"
         end
@@ -614,10 +604,10 @@ local function setup_ui()
 
       -- Actions
       -- visual mode
-      map("v", "<leader>hs", function()
+      map("x", "<leader>hs", function()
         gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
       end, { desc = "stage git hunk" })
-      map("v", "<leader>hr", function()
+      map("x", "<leader>hr", function()
         gs.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
       end, { desc = "reset git hunk" })
       -- normal mode
