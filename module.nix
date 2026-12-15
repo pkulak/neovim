@@ -70,8 +70,8 @@
     lazy = true;
     data = null;
     runtimePkgs = with pkgs; [
+      go
       gopls
-      gotools
     ];
   };
 
@@ -79,9 +79,11 @@
     after = [ "lze" ];
     lazy = true;
     runtimePkgs = with pkgs; [
-      tree-sitter
+      git
       jq
       libxml2
+      ripgrep
+      tree-sitter
     ];
     data = with pkgs.vimPlugins; [
       {
