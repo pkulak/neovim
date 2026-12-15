@@ -512,7 +512,6 @@ local function setup_ui()
       end,
     },
     fuzzy = {
-      implementation = "lua",
       sorts = {
         "exact",
         -- defaults
