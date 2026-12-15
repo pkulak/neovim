@@ -683,7 +683,14 @@ nixInfo.lze.load({
     auto_enable = true,
     event = "BufWritePre",
     keys = {
-      { "<leader>FF", desc = "[F]ormat [F]ile" },
+      {
+        "<leader>FF",
+        function()
+          require("conform").format({ lsp_fallback = true, timeout_ms = 1000 })
+        end,
+        mode = { "n", "x" },
+        desc = "[F]ormat [F]ile",
+      },
       { "=j", format_as("jq", "json"), desc = "Format as JSON" },
       { "=x", format_as("xmllint", "xml"), desc = "Format as XML" },
     },
@@ -710,14 +717,6 @@ nixInfo.lze.load({
           -- javascript = { { "prettierd", "prettier" } },
         },
       })
-
-      vim.keymap.set({ "n", "v" }, "<leader>FF", function()
-        conform.format({
-          lsp_fallback = true,
-          async = false,
-          timeout_ms = 1000,
-        })
-      end, { desc = "[F]ormat [F]ile" })
     end,
   },
   {
