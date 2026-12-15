@@ -259,24 +259,14 @@ vim.keymap.set("n", "=s", ":%sort<CR>", { silent = true, desc = "Sort" })
 
 -- You should instead use these keybindings so that they are still easy to use, but dont conflict
 vim.keymap.set({ "v", "x", "n" }, "<leader>y", '"+y', { noremap = true, silent = true, desc = "Yank to clipboard" })
-vim.keymap.set(
-  { "n", "v", "x" },
-  "<leader>Y",
-  '"+yy',
-  { noremap = true, silent = true, desc = "Yank line to clipboard" }
-)
+vim.keymap.set("n", "<leader>Y", '"+yy', { silent = true, desc = "Yank line to clipboard" })
+vim.keymap.set("x", "<leader>Y", '"+Y', { silent = true, desc = "Yank lines to clipboard" })
 vim.keymap.set({ "n", "v", "x" }, "<leader>p", '"+p', { noremap = true, silent = true, desc = "Paste from clipboard" })
 vim.keymap.set(
   "i",
   "<C-p>",
   "<C-r><C-p>+",
   { noremap = true, silent = true, desc = "Paste from clipboard from within insert mode" }
-)
-vim.keymap.set(
-  "x",
-  "<leader>P",
-  '"_dP',
-  { noremap = true, silent = true, desc = "Paste over selection without erasing unnamed register" }
 )
 
 -- NOTE: You will likely want to break this up into more files.
