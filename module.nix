@@ -19,7 +19,6 @@
     nvim-treesitter.withAllGrammars
     nvim-treesitter-textobjects
     oil-nvim
-    rustaceanvim
     snacks-nvim
     vim-sleuth
     which-key-nvim

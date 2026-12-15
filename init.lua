@@ -351,27 +351,25 @@ vim.lsp.config("gopls", {
   },
 })
 
+vim.lsp.config("rust_analyzer", {
+  settings = {
+    ["rust-analyzer"] = {
+      check = { command = "clippy" },
+      inlayHints = {
+        bindingModeHints = { enable = true },
+        closureCaptureHints = { enable = true },
+      },
+    },
+  },
+})
+
 -- Start language servers after the first redraw, including Harper for short messages.
 vim.api.nvim_create_autocmd("VimEnter", {
   once = true,
   callback = vim.schedule_wrap(function()
-    vim.lsp.enable({ "lua_ls", "nixd", "harper_ls", "gopls" })
+    vim.lsp.enable({ "lua_ls", "nixd", "harper_ls", "gopls", "rust_analyzer" })
   end),
 })
-
-vim.g.rustaceanvim = {
-  server = {
-    default_settings = {
-      ["rust-analyzer"] = {
-        check = { command = "clippy" },
-        inlayHints = {
-          bindingModeHints = { enable = true },
-          closureCaptureHints = { enable = true },
-        },
-      },
-    },
-  },
-}
 
 ---@param buf integer
 ---@param language string
