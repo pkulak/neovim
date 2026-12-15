@@ -37,6 +37,5 @@
     rust-analyzer
     rustfmt
     stylua
-    tree-sitter
   ];
 }
