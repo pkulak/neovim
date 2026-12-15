@@ -129,9 +129,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 vim.o.background = "dark"
 
--- allow .nvim.lua in current dir and parents (project config)
-vim.o.exrc = false -- can be toggled off in that file to stop it from searching further
-
 -- Sets how neovim will display certain whitespace characters in the editor.
 --  See `:help 'list'`
 --  and `:help 'listchars'`
@@ -262,12 +259,6 @@ vim.keymap.set({ "v", "x", "n" }, "<leader>y", '"+y', { noremap = true, silent =
 vim.keymap.set("n", "<leader>Y", '"+yy', { silent = true, desc = "Yank line to clipboard" })
 vim.keymap.set("x", "<leader>Y", '"+Y', { silent = true, desc = "Yank lines to clipboard" })
 vim.keymap.set({ "n", "v", "x" }, "<leader>p", '"+p', { noremap = true, silent = true, desc = "Paste from clipboard" })
-vim.keymap.set(
-  "i",
-  "<C-p>",
-  "<C-r><C-p>+",
-  { noremap = true, silent = true, desc = "Paste from clipboard from within insert mode" }
-)
 
 -- NOTE: You will likely want to break this up into more files.
 -- You can call this more than once.
@@ -515,7 +506,6 @@ nixInfo.lze.load({
     "gopls",
     for_cat = "go",
     lsp = {
-      filetypes = { "go" },
       settings = {
         gopls = {
           analyses = {
@@ -871,12 +861,12 @@ nixInfo.lze.load({
         },
         sections = {
           lualine_c = {
-            { "filename", path = 1, status = true },
+            { "filename", path = 1 },
           },
         },
         inactive_sections = {
-          lualine_b = {
-            { "filename", path = 3, status = true },
+          lualine_c = {
+            { "filename", path = 3 },
           },
           lualine_x = { "filetype" },
         },
@@ -957,7 +947,7 @@ nixInfo.lze.load({
           end, { desc = "git blame line" })
           map("n", "<leader>gd", gs.diffthis, { desc = "git diff against index" })
           map("n", "<leader>gD", function()
-            gs.diffthis("~")
+            gs.diffthis("HEAD")
           end, { desc = "git diff against last commit" })
 
           -- Toggles
