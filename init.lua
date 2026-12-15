@@ -108,7 +108,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
       Snacks.picker.lsp_workspace_symbols()
     end, "[W]orkspace [S]ymbols")
 
-    nmap("K", vim.lsp.buf.hover, "Hover Documentation")
     nmap("<C-k>", vim.lsp.buf.signature_help, "Signature Documentation")
 
     nmap("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
@@ -555,32 +554,6 @@ nixInfo.lze.load({
           },
         },
       }
-    end,
-    after = function(_)
-      local function rust_map(buf)
-        vim.keymap.set("n", "<leader>rr", function()
-          vim.cmd.RustLsp("runnables")
-        end, { buffer = buf, desc = "Rust: Runnables" })
-        vim.keymap.set("n", "<leader>rd", function()
-          vim.cmd.RustLsp("debuggables")
-        end, { buffer = buf, desc = "Rust: Debuggables" })
-        vim.keymap.set("n", "<leader>re", function()
-          vim.cmd.RustLsp("expandMacro")
-        end, { buffer = buf, desc = "Rust: Expand Macro" })
-        vim.keymap.set("n", "<leader>rc", function()
-          vim.cmd.RustLsp("openCargo")
-        end, { buffer = buf, desc = "Rust: Open Cargo.toml" })
-        vim.keymap.set("n", "K", function()
-          vim.cmd.RustLsp({ "hover", "actions" })
-        end, { buffer = buf, desc = "Rust: Hover Actions" })
-      end
-      rust_map(vim.api.nvim_get_current_buf())
-      vim.api.nvim_create_autocmd("FileType", {
-        pattern = "rust",
-        callback = function(args)
-          rust_map(args.buf)
-        end,
-      })
     end,
   },
   {
