@@ -35,9 +35,11 @@
     nixfmt
     prettier
     ripgrep
+    ruff
     rust-analyzer
     rustfmt
     stylua
+    ty
     typescript
     vscode-langservers-extracted
   ];

@@ -6,6 +6,7 @@ require("conform").setup({
   formatters_by_ft = {
     lua = { "stylua" },
     nix = { "nixfmt" },
+    python = { "ruff_format" },
     rust = { "rustfmt" },
     go = { "gofmt" },
     javascript = { "prettier" },
