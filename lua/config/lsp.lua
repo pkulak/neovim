@@ -102,6 +102,6 @@ vim.lsp.config("rust_analyzer", {
 vim.api.nvim_create_autocmd("VimEnter", {
   once = true,
   callback = vim.schedule_wrap(function()
-    vim.lsp.enable({ "lua_ls", "nixd", "harper_ls", "gopls", "rust_analyzer" })
+    vim.lsp.enable({ "lua_ls", "nixd", "harper_ls", "gopls", "rust_analyzer", "tsc", "eslint" })
   end),
 })

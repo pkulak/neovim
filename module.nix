@@ -33,9 +33,12 @@
     lua-language-server
     nixd
     nixfmt
+    prettier
     ripgrep
     rust-analyzer
     rustfmt
     stylua
+    typescript
+    vscode-langservers-extracted
   ];
 }

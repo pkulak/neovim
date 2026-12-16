@@ -8,6 +8,10 @@ require("conform").setup({
     nix = { "nixfmt" },
     rust = { "rustfmt" },
     go = { "gofmt" },
+    javascript = { "prettier" },
+    javascriptreact = { "prettier" },
+    typescript = { "prettier" },
+    typescriptreact = { "prettier" },
   },
 })
 
