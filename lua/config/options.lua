@@ -21,6 +21,8 @@ vim.o.smartcase = true
 
 vim.opt.cpoptions:append("I")
 vim.o.expandtab = true
+vim.o.shiftwidth = 4
+vim.o.softtabstop = -1
 vim.o.undofile = true
 vim.o.updatetime = 250
 vim.o.timeoutlen = 300
